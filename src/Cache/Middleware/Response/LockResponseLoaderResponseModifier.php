@@ -9,9 +9,11 @@ use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterfac
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\CacheResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface;
 
+#[AsTaggedItem(priority: 250)]
 readonly class LockResponseLoaderResponseModifier implements ResponseModificationInterface
 {
     public function __construct(
@@ -52,10 +54,5 @@ readonly class LockResponseLoaderResponseModifier implements ResponseModificatio
     public function supports(AsyncResponse $response): bool
     {
         return $response->isCached;
-    }
-
-    public static function getPriority(): int
-    {
-        return 250;
     }
 }

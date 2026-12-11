@@ -7,7 +7,9 @@ use Hengebytes\WebserviceCoreAsyncBundle\Logs\MonologLogHandler;
 use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterface;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
+#[AsTaggedItem(priority: 210)]
 readonly class LogResponseModifier implements ResponseModificationInterface
 {
     public function __construct(private MonologLogHandler $logHandler)
@@ -26,10 +28,5 @@ readonly class LogResponseModifier implements ResponseModificationInterface
     public function supports(AsyncResponse $response): bool
     {
         return !$response->isCached;
-    }
-
-    public static function getPriority(): int
-    {
-        return 210;
     }
 }

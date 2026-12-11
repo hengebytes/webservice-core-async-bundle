@@ -8,7 +8,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 readonly class ResponseModification
 {
     public function __construct(
-        #[AutowireIterator('webservice_core_async.middleware.response', defaultPriorityMethod: 'getPriority')]
+        #[AutowireIterator('webservice_core_async.middleware.response')]
         private iterable $modifiers
     ) {
     }

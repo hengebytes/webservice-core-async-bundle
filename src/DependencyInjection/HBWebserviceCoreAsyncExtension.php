@@ -31,6 +31,10 @@ class HBWebserviceCoreAsyncExtension extends Extension
 
         $this->configureCache($container, $config['cache']);
         $this->configureLogs($container, $config['logs']);
+
+        if ($config['process_unread_on_terminate']) {
+            $this->loadConfigFile($container, 'terminate.yaml');
+        }
     }
 
     private function configureCache(ContainerBuilder $container, $params): void
@@ -68,6 +72,12 @@ class HBWebserviceCoreAsyncExtension extends Extension
     {
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('logs.yaml');
+    }
+
+    private function loadConfigFile(ContainerBuilder $container, string $file): void
+    {
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader->load($file);
     }
 
     private function loadBaseConfigFile(ContainerBuilder $container): void

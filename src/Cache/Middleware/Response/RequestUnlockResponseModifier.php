@@ -7,7 +7,9 @@ use Hengebytes\WebserviceCoreAsyncBundle\Callback\OnResponseReceivedCallback;
 use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterface;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
+#[AsTaggedItem(priority: -210)]
 readonly class RequestUnlockResponseModifier implements ResponseModificationInterface
 {
     public function __construct(private CacheManager $cacheManager)
@@ -26,10 +28,5 @@ readonly class RequestUnlockResponseModifier implements ResponseModificationInte
     public function supports(AsyncResponse $response): bool
     {
         return !$response->isCached && $response->WSRequest->isCachable();
-    }
-
-    public static function getPriority(): int
-    {
-        return -210;
     }
 }

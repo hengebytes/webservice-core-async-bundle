@@ -10,8 +10,10 @@ use Hengebytes\WebserviceCoreAsyncBundle\Handler\BaseRequestHandler;
 use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterface;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\HttpFoundation\Response;
 
+#[AsTaggedItem(priority: 240)]
 readonly class ReloadLockedResponseResponseModifier implements ResponseModificationInterface
 {
     public function __construct(private AsyncRequestHandler $requestHandler)
@@ -55,10 +57,5 @@ readonly class ReloadLockedResponseResponseModifier implements ResponseModificat
     public function supports(AsyncResponse $response): bool
     {
         return $response->isCached && !$response->WSRequest->isSkipReadCache();
-    }
-
-    public static function getPriority(): int
-    {
-        return 240;
     }
 }

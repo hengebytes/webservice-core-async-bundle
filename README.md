@@ -21,3 +21,4 @@ This bundle provides a simple way to create asynchronous web services in Symfony
 - [Settings](docs/settings/index.md)
 - [Tests](docs/tests/index.md)
 - [Custom Request Handler](docs/advanced/customRH.md)
+- [Upgrade from 1.x to 2.0](UPGRADE-2.0.md)

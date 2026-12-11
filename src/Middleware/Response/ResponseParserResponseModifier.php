@@ -10,12 +10,14 @@ use Hengebytes\WebserviceCoreAsyncBundle\Request\WSRequest;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\CacheResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
+#[AsTaggedItem(priority: 220)]
 readonly class ResponseParserResponseModifier implements ResponseModificationInterface
 {
     /** @param iterable<ResponseBodyParserInterface> $bodyParsers */
@@ -75,10 +77,5 @@ readonly class ResponseParserResponseModifier implements ResponseModificationInt
     public function supports(AsyncResponse $response): bool
     {
         return true;
-    }
-
-    public static function getPriority(): int
-    {
-        return 220;
     }
 }

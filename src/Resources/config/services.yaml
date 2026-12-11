@@ -18,6 +18,7 @@ services:
             - '../../Request'
             - '../../Resources'
             - '../../Response'
+            - '../../Terminate'
             - '../../HBWebserviceCoreAsyncBundle.php'
 
 

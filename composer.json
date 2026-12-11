@@ -12,12 +12,19 @@
     "require": {
         "php": ">=8.3",
         "doctrine/collections": "^2.0 || ^3.0",
-        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
-        "symfony/http-client": "^6.4 || ^7.0 || ^8.0"
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/event-dispatcher": "^7.4 || ^8.0",
+        "symfony/http-client": "^7.4 || ^8.0",
+        "symfony/http-foundation": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4 || ^8.0"
     },
     "suggest": {
         "hengebytes/response-filter-bundle": "For modify/filter responses",
-        "hengebytes/setting-bundle": "For store bundle settings in DB"
+        "hengebytes/setting-bundle": "For store bundle settings in DB",
+        "symfony/cache": "For the response cache (hb_webservice_core_async.cache)",
+        "symfony/monolog-bundle": "For the request logs (hb_webservice_core_async.logs)"
     },
     "autoload": {
         "psr-4": {

@@ -12,7 +12,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 readonly class ModelProvider
 {
     public function __construct(
-        #[AutowireIterator('webservice_core_async.provider.model', defaultPriorityMethod: 'getPriority')]
+        #[AutowireIterator('webservice_core_async.provider.model')]
         private iterable $providers
     ) {
     }

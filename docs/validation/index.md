@@ -34,10 +34,5 @@ class MyResponseValidatorResponseModifier implements ResponseModificationInterfa
         return $response->WSRequest->webService === 'my_service' 
         && $response->WSRequest->subService === 'my_subService';
     }
-    
-    public function getPriority(): int
-    {
-        return 0;
-    }
 }
 ```

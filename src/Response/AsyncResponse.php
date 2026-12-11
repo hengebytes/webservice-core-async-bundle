@@ -16,6 +16,8 @@ class AsyncResponse
     private array $onResponseReceivedCallbacks = [];
     private bool $callbacksExecuted = false;
     private ?ParsedResponse $parsedResponse = null;
+    /** @var \Closure[] */
+    private array $onProcessed = [];
 
     public function __construct(
         public readonly WSRequest $WSRequest,
@@ -70,6 +72,21 @@ class AsyncResponse
         return $this->parsedResponse->response;
     }
 
+    public function process(): void
+    {
+        $this->processCallbacks();
+    }
+
+    public function isProcessed(): bool
+    {
+        return $this->callbacksExecuted;
+    }
+
+    public function onProcessed(\Closure $listener): void
+    {
+        $this->onProcessed[] = $listener;
+    }
+
     public function addOnResponseReceivedCallback(OnResponseReceivedCallback $onResponseReceived): void
     {
         $this->onResponseReceivedCallbacks[] = $onResponseReceived;
@@ -86,6 +103,12 @@ class AsyncResponse
                 $callback($this->parsedResponse);
             }
             $this->callbacksExecuted = true;
+
+            $listeners = $this->onProcessed;
+            $this->onProcessed = [];
+            foreach ($listeners as $listener) {
+                $listener($this);
+            }
         }
     }
 }

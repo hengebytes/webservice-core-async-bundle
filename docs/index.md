@@ -28,6 +28,9 @@ hb_webservice_core_async:
   # If 'settings_bundle' is used, the bundle will look for the parameters in the hengebytes/settings-bundle
   # If 'foo.bar.service_name' is used, the bundle will look for the parameters in the service 'foo.bar.service_name' should implement Hengebytes\WebserviceCoreAsyncBundle\Provider\ParamsProviderInterface
   params_provider: ~ # default is null
+  # Responses nobody read (no toArray(), getStatusCode(), model...) are read on kernel.terminate,
+  # console.terminate and after each Messenger message, so their logs and cache store/unlock still happen
+  process_unread_on_terminate: true # default is true
   # by default the bundle will not use any cache
   cache:
     # default is false if no parent is set

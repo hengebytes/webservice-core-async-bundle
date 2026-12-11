@@ -1,3 +1,21 @@
+## Middleware
+
+Request middleware implements `RequestModifierInterface`, response middleware `ResponseModificationInterface`.
+They are registered by autoconfiguration and run in priority order, higher first. The priority is set with Symfony's
+`#[AsTaggedItem]` attribute on the class (0 when not set):
+
+```php
+use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterface;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
+
+// After ResponseParserResponseModifier (220), before LogResponseModifier (210)
+#[AsTaggedItem(priority: 215)]
+class MyResponseModifier implements ResponseModificationInterface
+{
+    // modify(), supports()
+}
+```
+
 
 ### Default Bundle Request Modifier Priorities
 

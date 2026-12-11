@@ -10,6 +10,7 @@ use Hengebytes\WebserviceCoreAsyncBundle\Provider\ModelProvider;
 use Hengebytes\WebserviceCoreAsyncBundle\Request\WSRequest;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ModelPromise;
+use Hengebytes\WebserviceCoreAsyncBundle\Terminate\UnreadResponses;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -24,6 +25,7 @@ abstract readonly class BaseRequestHandler
         protected ResponseModification $responseModification,
         protected ModelProvider $modelProvider,
         protected ?CacheManager $cacheManager = null,
+        protected ?UnreadResponses $unreadResponses = null,
     ) {
     }
 
@@ -54,6 +56,8 @@ abstract readonly class BaseRequestHandler
             $asyncResponse = new AsyncResponse($request, $response);
 
             $this->responseModification->modifyResponse($asyncResponse);
+            // Read on terminate if the caller does not: its logs, cache store and unlock depend on it
+            $this->unreadResponses?->add($asyncResponse);
 
             return $asyncResponse;
         } catch (\Throwable $e) {

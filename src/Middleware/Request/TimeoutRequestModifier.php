@@ -29,9 +29,4 @@ readonly class TimeoutRequestModifier implements RequestModifierInterface
     {
         return true;
     }
-
-    public static function getPriority(): int
-    {
-        return 0;
-    }
 }
