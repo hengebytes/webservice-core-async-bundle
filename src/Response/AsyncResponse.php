@@ -42,6 +42,26 @@ class AsyncResponse
         return $this->parsedResponse->statusCode;
     }
 
+    protected function processCallbacks(): void
+    {
+        if (!$this->parsedResponse) {
+            $this->parsedResponse = new ParsedResponse($this);
+        }
+
+        if (!$this->callbacksExecuted) {
+            foreach ($this->onResponseReceivedCallbacks as $callback) {
+                $callback($this->parsedResponse);
+            }
+            $this->callbacksExecuted = true;
+
+            $listeners = $this->onProcessed;
+            $this->onProcessed = [];
+            foreach ($listeners as $listener) {
+                $listener($this);
+            }
+        }
+    }
+
     /**
      * @throws ResponseFailException
      */
@@ -90,25 +110,5 @@ class AsyncResponse
     public function addOnResponseReceivedCallback(OnResponseReceivedCallback $onResponseReceived): void
     {
         $this->onResponseReceivedCallbacks[] = $onResponseReceived;
-    }
-
-    protected function processCallbacks(): void
-    {
-        if (!$this->parsedResponse) {
-            $this->parsedResponse = new ParsedResponse($this);
-        }
-
-        if (!$this->callbacksExecuted) {
-            foreach ($this->onResponseReceivedCallbacks as $callback) {
-                $callback($this->parsedResponse);
-            }
-            $this->callbacksExecuted = true;
-
-            $listeners = $this->onProcessed;
-            $this->onProcessed = [];
-            foreach ($listeners as $listener) {
-                $listener($this);
-            }
-        }
     }
 }

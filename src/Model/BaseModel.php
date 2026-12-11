@@ -9,24 +9,19 @@ abstract class BaseModel
 
     protected string $objectStatusHash = self::STATUS_NEW;
 
-    protected function getObjectStatusHash(): string
-    {
-        return '';
-    }
-
     public function initState(): void
     {
         $this->objectStatusHash = $this->getObjectStatusHash();
     }
 
+    protected function getObjectStatusHash(): string
+    {
+        return '';
+    }
+
     public function setDeleted(): void
     {
         $this->objectStatusHash = self::STATUS_DELETED;
-    }
-
-    public function isDeleted(): bool
-    {
-        return $this->objectStatusHash === self::STATUS_DELETED;
     }
 
     public function isModified(): bool
@@ -38,5 +33,10 @@ abstract class BaseModel
     public function isNew(): bool
     {
         return $this->objectStatusHash === self::STATUS_NEW;
+    }
+
+    public function isDeleted(): bool
+    {
+        return $this->objectStatusHash === self::STATUS_DELETED;
     }
 }

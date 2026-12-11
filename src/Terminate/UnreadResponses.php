@@ -2,8 +2,8 @@
 
 namespace Hengebytes\WebserviceCoreAsyncBundle\Terminate;
 
-use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Countable;
+use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Symfony\Contracts\Service\ResetInterface;
 use Throwable;
 
@@ -29,6 +29,11 @@ class UnreadResponses implements ResetInterface, Countable
         return count($this->responses);
     }
 
+    public function reset(): void
+    {
+        $this->process();
+    }
+
     public function process(): void
     {
         while ($this->responses) {
@@ -41,10 +46,5 @@ class UnreadResponses implements ResetInterface, Countable
             } catch (Throwable) {
             }
         }
-    }
-
-    public function reset(): void
-    {
-        $this->process();
     }
 }

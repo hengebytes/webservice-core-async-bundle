@@ -19,6 +19,26 @@ readonly class SymfonyParamsBugParamsProvider implements ParamsProviderInterface
         return $this->getParameterValueForRequest($request, $baseParamName, true);
     }
 
+    private function getParameterValueForRequest(
+        WSRequest $request, string $namePrefix, bool $actionBased = false
+    ): array|bool|string|int|float|\UnitEnum|null {
+        $baseName = 'hb_webservice_core_async.' . $namePrefix;
+        $postName = $actionBased ? '.' . $request->getCustomAction() : '';
+        $name = $baseName . '.' . $request->subService . $postName;
+        if (
+            $request->subService
+            && $this->parameterBag->has($name)
+        ) {
+            return $this->parameterBag->get($name);
+        }
+
+        if ($this->parameterBag->has($baseName . $postName)) {
+            return $this->parameterBag->get($baseName . $postName);
+        }
+
+        return null;
+    }
+
     public function getBaseURL(WSRequest $request): ?string
     {
         $baseParamName = 'base_url.' . $request->webService;
@@ -43,26 +63,6 @@ readonly class SymfonyParamsBugParamsProvider implements ParamsProviderInterface
         $val = $this->parameterBag->has($paramName) ? $this->parameterBag->get($paramName) : null;
 
         return $val ?: $defaultValue;
-    }
-
-    private function getParameterValueForRequest(
-        WSRequest $request, string $namePrefix, bool $actionBased = false
-    ): array|bool|string|int|float|\UnitEnum|null {
-        $baseName = 'hb_webservice_core_async.' . $namePrefix;
-        $postName = $actionBased ? '.' . $request->getCustomAction() : '';
-        $name = $baseName . '.' . $request->subService . $postName;
-        if (
-            $request->subService
-            && $this->parameterBag->has($name)
-        ) {
-            return $this->parameterBag->get($name);
-        }
-
-        if ($this->parameterBag->has($baseName . $postName)) {
-            return $this->parameterBag->get($baseName . $postName);
-        }
-
-        return null;
     }
 
 }

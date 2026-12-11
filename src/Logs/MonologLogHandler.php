@@ -75,6 +75,16 @@ class MonologLogHandler
         }
     }
 
+    private function getServiceName(WSRequest $WSRequest): string
+    {
+        $webservice = $WSRequest->webService;
+        if ($WSRequest->subService) {
+            $webservice .= '-' . $WSRequest->subService;
+        }
+
+        return $webservice;
+    }
+
     /**
      * Waiting for a cache lock leaves no request log (the response is served from cache), log long waits instead.
      */
@@ -95,15 +105,5 @@ class MonologLogHandler
             'duration' => $waited,
             'uri' => $WSRequest->action,
         ]);
-    }
-
-    private function getServiceName(WSRequest $WSRequest): string
-    {
-        $webservice = $WSRequest->webService;
-        if ($WSRequest->subService) {
-            $webservice .= '-' . $WSRequest->subService;
-        }
-
-        return $webservice;
     }
 }

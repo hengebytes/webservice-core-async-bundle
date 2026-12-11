@@ -22,17 +22,18 @@ class Configuration implements ConfigurationInterface
                     ->defaultTrue()
                 ->end()
                 ->arrayNode('cache')
-                ->canBeEnabled()
+                    ->canBeEnabled()
                     ->children()
                         ->scalarNode('persistent_adapter')->end()
                         ->scalarNode('runtime_adapter')->end()
                     ->end()
                 ->end()
                 ->arrayNode('logs')
-                ->canBeEnabled()
+                    ->canBeEnabled()
                     ->children()
                         ->scalarNode('channel')->end()
                     ->end()
+                ->end()
             ->end();
 
         return $treeBuilder;

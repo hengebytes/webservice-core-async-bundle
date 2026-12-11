@@ -52,14 +52,14 @@ class WSRequest
         return $this->cacheTTL ?? ($this->cashTTLCallback ? ($this->cashTTLCallback)($content, $headers) : null);
     }
 
-    public function isGETRequestMethod(): bool
-    {
-        return $this->requestMethod === RequestMethodEnum::GET;
-    }
-
     public function setCacheTTL(?int $cacheTTL): void
     {
         $this->cacheTTL = $cacheTTL;
+    }
+
+    public function isGETRequestMethod(): bool
+    {
+        return $this->requestMethod === RequestMethodEnum::GET;
     }
 
     public function getCustomAction(): string
@@ -72,11 +72,6 @@ class WSRequest
         $this->customAction = $customAction;
 
         return $this;
-    }
-
-    public function getOptions(): array
-    {
-        return $this->options;
     }
 
     public function setAuthBasic(string $user, #[\SensitiveParameter] string $password = ''): static
@@ -244,5 +239,10 @@ class WSRequest
         }
 
         return implode("\n\n", $requestStringParts);
+    }
+
+    public function getOptions(): array
+    {
+        return $this->options;
     }
 }

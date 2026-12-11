@@ -10,9 +10,8 @@ readonly class OnResponseReceivedCallback
     {
     }
 
-    public function __invoke(
-       ParsedResponse $callbackRequest,
-    ): void {
+    public function __invoke(ParsedResponse $callbackRequest): void
+    {
         ($this->callback)($callbackRequest);
     }
 

@@ -29,8 +29,16 @@ abstract readonly class BaseRequestHandler
     ) {
     }
 
-    /** @throws TransportExceptionInterface */
-    abstract protected function performRequest(WSRequest $request): ResponseInterface;
+    /**
+     * @param WSRequest $request
+     * @param class-string<T> $modelClass
+     * @return ModelPromise<T>
+     * @throws ConnectionInitException
+     */
+    public function requestModel(WSRequest $request, string $modelClass): ModelPromise
+    {
+        return new ModelPromise($this->request($request), $modelClass, $this->modelProvider);
+    }
 
     /**
      * @throws ConnectionInitException
@@ -72,14 +80,6 @@ abstract readonly class BaseRequestHandler
         }
     }
 
-    /**
-     * @param WSRequest $request
-     * @param class-string<T> $modelClass
-     * @return ModelPromise<T>
-     * @throws ConnectionInitException
-     */
-    public function requestModel(WSRequest $request, string $modelClass): ModelPromise
-    {
-        return new ModelPromise($this->request($request), $modelClass, $this->modelProvider);
-    }
+    /** @throws TransportExceptionInterface */
+    abstract protected function performRequest(WSRequest $request): ResponseInterface;
 }
