@@ -83,10 +83,10 @@ class HBWebserviceCoreAsyncExtension extends Extension
         $this->loadConfigFile($container, 'cache.yaml');
         $definition = $container->getDefinition(CacheManager::class);
         if (isset($params['runtime_adapter'])) {
-            $definition->setArgument(1, new Reference($params['runtime_adapter']));
+            $definition->setArgument('$runtimeCache', new Reference($params['runtime_adapter']));
         }
         if (isset($params['persistent_adapter'])) {
-            $definition->setArgument(2, new Reference($params['persistent_adapter']));
+            $definition->setArgument('$persistentCache', new Reference($params['persistent_adapter']));
         }
     }
 
