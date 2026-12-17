@@ -15,9 +15,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-/**
- * @template T
- */
 abstract readonly class BaseRequestHandler
 {
     public function __construct(
@@ -30,7 +27,7 @@ abstract readonly class BaseRequestHandler
     }
 
     /**
-     * @param WSRequest $request
+     * @template T of object
      * @param class-string<T> $modelClass
      * @return ModelPromise<T>
      * @throws ConnectionInitException

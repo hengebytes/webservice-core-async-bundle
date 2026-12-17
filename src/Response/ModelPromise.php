@@ -7,14 +7,14 @@ use Hengebytes\WebserviceCoreAsyncBundle\Exception\ResponseFailException;
 use Hengebytes\WebserviceCoreAsyncBundle\Provider\ModelProvider;
 
 /**
- * @template T
+ * @template T of object
  */
 class ModelPromise
 {
     /**
-     * @var T
+     * @var T|null
      */
-    private mixed $model = null;
+    private ?object $model = null;
 
     /**
      * @param AsyncResponse $response
@@ -33,9 +33,9 @@ class ModelPromise
      * @throws ResponseFailException
      * @throws NotSupportedModelException
      */
-    public function getModel()
+    public function getModel(): object
     {
-        if (!$this->model) {
+        if ($this->model === null) {
             $data = $this->response->toArray();
 
             $this->model = $this->modelProvider->getModel($this->className, $data, $this->response->WSRequest);

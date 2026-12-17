@@ -6,11 +6,11 @@ use Hengebytes\WebserviceCoreAsyncBundle\Exception\NotSupportedModelException;
 use Hengebytes\WebserviceCoreAsyncBundle\Request\WSRequest;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-/**
- * @template T
- */
 readonly class ModelProvider
 {
+    /**
+     * @param iterable<ModelProviderInterface> $providers
+     */
     public function __construct(
         #[AutowireIterator('webservice_core_async.provider.model')]
         private iterable $providers
@@ -18,6 +18,7 @@ readonly class ModelProvider
     }
 
     /**
+     * @template T of object
      * @param class-string<T> $className
      * @return T
      * @throws NotSupportedModelException if no provider for $className
@@ -25,7 +26,6 @@ readonly class ModelProvider
     public function getModel(string $className, mixed $data, ?WSRequest $request = null): object
     {
         $supportedProvider = null;
-        /** @var ModelProviderInterface $provider */
         foreach ($this->providers as $provider) {
             if ($provider->supports($className)) {
                 $supportedProvider = $provider;
@@ -37,6 +37,16 @@ readonly class ModelProvider
             throw new NotSupportedModelException($className);
         }
 
-        return $supportedProvider->getModel($data, $this, $request);
+        $model = $supportedProvider->getModel($data, $this, $request);
+        if (!$model instanceof $className) {
+            throw new \UnexpectedValueException(sprintf(
+                '%s returned %s, %s expected.',
+                $supportedProvider::class,
+                $model::class,
+                $className
+            ));
+        }
+
+        return $model;
     }
 }
